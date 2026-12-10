@@ -2,7 +2,7 @@
 
 Background: the gate's old crepe-median pitch measurement shipped most pitched
 instruments with the wrong zone `root_midi` (frequently a perfect 4th sharp),
-so the Tracktion sampler transposed every note to the wrong pitch — instruments
+so the OE sampler transposed every note to the wrong pitch — instruments
 sounded out of key. `gate_pitched.spectral_fundamental_midi` fixes the detector
 going forward; this script repairs the EXISTING library WITHOUT regenerating any
 audio from the model.
