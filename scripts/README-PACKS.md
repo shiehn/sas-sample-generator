@@ -13,7 +13,7 @@ There are two independent packs:
 Both publish to the same GCP bucket. The app downloads each on demand from
 its plugin panel, with a hardcoded expected-version per app build.
 
-> **v3 changes (this run).** Zones are **16-bit WAV**, not 24-bit FLAC: Tracktion's
+> **v3 changes (this run).** Zones are **16-bit WAV**, not 24-bit FLAC: OE's
 > SamplerPlugin CPU-decodes FLAC on the message thread (load stall), but mmaps WAV
 > instantly. Sources stay 24-bit WAV. Multi-source instruments carry 2–4
 > `sources/<root>.wav`. The category set was restructured (28 pitched, 24 drum;

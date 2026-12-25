@@ -698,7 +698,7 @@ multi-source instrument** under `~/sas-pitched-out/instruments/<cat>/<id>/`:
   2–4 for multi-source categories), pitch-corrected + normalized to -20 LUFS
 - `zones/<midi>.wav` — **16-bit WAV** pre-rendered playable zones (every 2–3
   semitones), each rendered from its nearest real source (was 24-bit FLAC
-  pre-v3; WAV is memory-mapped by the Tracktion sampler with no decode stall)
+  pre-v3; WAV is memory-mapped by the OE sampler with no decode stall)
 - `manifest.json` — `schema_version: 1`, disjoint ordered zones
 - `prompt.txt` — original positive prompt
 

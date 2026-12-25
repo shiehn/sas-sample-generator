@@ -12,8 +12,8 @@ Goals: a more powerful sample **collection** (and sampler where it pays off), **
 category**. The pipeline synthesizes samples with **Stable Audio 3** on a cloud GPU (RunPod), gates
 them for quality, enriches (pitch-correct + pre-render multi-zone instruments), and ships versioned
 packs the Electron app (`sas-app`) downloads. Two consumers must stay compatible: the **drum plugin**
-(flat one-shot folders, folder name = role, Tracktion single-sound sampler) and the **instrument
-plugin** (manifest-based, multi-zone Tracktion sampler).
+(flat one-shot folders, folder name = role, OE single-sound sampler) and the **instrument
+plugin** (manifest-based, multi-zone OE sampler).
 
 ### Findings summary (answers to the original asks)
 - **(a/b) What exists / how samples are used:** Two pipelines. Drums → `postprocess_oneshots.py` →
@@ -31,9 +31,9 @@ plugin** (manifest-based, multi-zone Tracktion sampler).
 - **(k) Sampler:** The biggest quality lever — **multi-source real-pitch sampling** — needs **no
   sampler change** (plugin consumes pre-rendered `zones`; `sources[]` is already an array; "Phase 1.2"
   multi-source is wired but commented out). **Velocity layers / round-robin are out of scope**
-  (Tracktion's built-in `SamplerPlugin` has no velocity dimension and "double-triggers every matching
+  (OE's built-in `SamplerPlugin` has no velocity dimension and "double-triggers every matching
   sound"; it's a git submodule, so extending = forking — rejected).
-- **(k) Zone format:** Tracktion CPU-decodes FLAC on the message thread (stalls on load); WAV is mmap'd.
+- **(k) Zone format:** OE CPU-decodes FLAC on the message thread (stalls on load); WAV is mmap'd.
   Ship zones as **16-bit WAV** instead of 24-bit FLAC → removes the decode penalty for ~15% more
   download, no engine change (see Part 4 *Zone format*).
 
@@ -208,7 +208,7 @@ folders). New pitched IDs must equal folders. Every new pitched category needs a
 ## Part 4 — Packaging & distribution (one big pack, 150/category)
 
 ### Zone format — ship 16-bit WAV, not FLAC (perf decision)
-**Finding:** Tracktion's `SamplerPlugin` **CPU-decodes FLAC on the message thread** at load
+**Finding:** OE's `SamplerPlugin` **CPU-decodes FLAC on the message thread** at load
 (`PluginManager.h:404-410` — "a 13-zone piano = 13 synchronous decodes — stalling playback on every
 generate/shuffle"). WAV/AIFF are **memory-mapped** (instant). The engine mitigates with an off-thread
 FLAC→WAV transcode cache (`PluginManager.cpp:1165-1241`), but that just moves the cost to **first-load

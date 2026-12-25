@@ -398,7 +398,7 @@ def build_pack(pack: str, version: str, source: Path, out_dir: Path,
 
 
 def _assert_zone_invariants(zones: list[dict]) -> None:
-    """The instrument plugin / Tracktion sampler require zones to be disjoint,
+    """The instrument plugin / OE sampler require zones to be disjoint,
     ordered low->high, root inside its range, and contiguous over 0..127
     (overlaps double-trigger). Mirrors the engine + enrich invariants."""
     assert zones, "no zones"

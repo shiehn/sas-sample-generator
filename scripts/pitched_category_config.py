@@ -16,7 +16,7 @@ Each pitched category declares:
     the rest, and the smaller span drops the worst extreme-shift zones).
 
   - zone_step_semitones:  pre-render granularity. 2 for formant-sensitive
-    categories (vocals/choir/pads/strings/pianos/winds), 3 elsewhere. Tracktion
+    categories (vocals/choir/pads/strings/pianos/winds), 3 elsewhere. OE
     SRC-interpolates the in-between semitones at playback.
 
   - pitch_tolerance_cents: 9999 (off) for everything — SA3 can't reliably hit a

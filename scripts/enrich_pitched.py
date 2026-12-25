@@ -15,16 +15,16 @@ For each instrument it:
      source's "effective root".
   3. LUFS-normalizes to -20 LUFS integrated, -1.0 dBTP ceiling (BS.1770-4).
   4. For sustaining categories (open_ended=True) trims the source to its
-     steady-state plateau (Tracktion's SamplerPlugin has no loop API; this is
+     steady-state plateau (OE's SamplerPlugin has no loop API; this is
      the v1 substitute, replayed for the note-hold duration).
   5. Pre-renders pitch-shifted zones on a global stepped grid spanning all
      sources ± zone_span, each zone rendered from its nearest real source via
      RubberBand R3 (formant-preserving). Zones are **16-bit WAV** — memory-
-     mappable by Tracktion's SamplerPlugin (no message-thread FLAC decode stall;
+     mappable by OE's SamplerPlugin (no message-thread FLAC decode stall;
      see PluginManager FLAC->WAV transcode note). Sources stay 24-bit WAV.
   6. Writes manifest.json (v1 schema). The plugin consumes `zones[]`; `sources[]`
      is metadata. Zones are guaranteed disjoint + ordered low->high (overlaps
-     double-trigger in Tracktion) — asserted before write.
+     double-trigger in OE) — asserted before write.
 
 Output:
 
@@ -215,8 +215,8 @@ def trim_to_sustain(y: np.ndarray, sr: int, min_sustain_seconds: float, pad_seco
     plateau can be found.
 
     Used only for sustaining categories (Pads, Strings, Organs, Brass,
-    Winds) where Tracktion replays the trimmed clip for the note-hold
-    duration. Tracktion has no loop API; this is the v1 substitute.
+    Winds) where OE replays the trimmed clip for the note-hold
+    duration. OE has no loop API; this is the v1 substitute.
     """
     if y.shape[0] <= sr * (min_sustain_seconds + pad_seconds):
         return y
@@ -349,7 +349,7 @@ def _build_zone_plan(source_roots: list[int], zone_span: int, zone_step: int) ->
         max_midi = 127 if i == len(ordered) - 1 else (root + ordered[i + 1]) // 2
         plan.append({"root": root, "src_idx": src_idx, "min_midi": min_midi, "max_midi": max_midi})
 
-    # Disjoint + ordered + full-coverage invariant (overlaps double-trigger in Tracktion).
+    # Disjoint + ordered + full-coverage invariant (overlaps double-trigger in OE).
     prev_max = -1
     for z in plan:
         assert z["min_midi"] <= z["root"] <= z["max_midi"], f"root outside its zone: {z}"
@@ -453,7 +453,7 @@ def enrich_instrument(items: list[dict], category_id: str, cfg: PitchedCategoryC
             "effective_root_midi": p["eff_root"],
         })
 
-    # Pre-render zones as 16-bit WAV (mmap-able by Tracktion's SamplerPlugin).
+    # Pre-render zones as 16-bit WAV (mmap-able by OE's SamplerPlugin).
     zones: list[dict] = []
     if cfg.skip_pitch_shift:
         # Sound-design content (legacy fx): a single zone across the whole keyboard.
